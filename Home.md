@@ -31,8 +31,6 @@ Personally I like this approach a lot, very simple, elegant and easy to explain 
 1. Did the new creatives perform better than what we have? If yes, then by how much and was the effort worth it?
 2. What was the cost of testing? And could we do a better job next time?
 
-Based on our A/B test, we found that the creative 2 out-performed the control by 10% for a specific advertising channel, but under performed in another channel. Also we found that creative 1, under-performed in all but one channel, where the performance was equal to the control.  Finally creative 3 under-performed consistently. 
-
 To solve the allocation budget problem, if we were to set a marketing target, and then use the conversion rate of the control for each advertising channel, we could calculate the number of impressions per advertising channel required to meet the target and then allocate the budget to the advertising channel Note: We are purposefully ignoring the multi-channel attribution.
 
 To calculate the cost of the testing, we can easily compute by summing the difference between the conversion rate of the winning creative and the other creatives. If the number of creatives that under-perform with respect to the control, the more the cost and hence the risk of meeting the targets, this is not a desirable outcome, especially if we could somehow find out the losing creatives early-on and stop them pre-maturely? but what-if the creative performed poorly early-on just-by-chance? The multi-armed bandit algorithms provide an efficient work-around to this.
