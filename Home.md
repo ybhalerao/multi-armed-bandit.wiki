@@ -31,7 +31,7 @@ Personally I like this approach a lot, very simple, elegant and easy to explain 
 1. Did the new creatives perform better than what we have? If yes, then by how much and was the effort worth it?
 2. What was the cost of testing? And could we do a better job next time?
 
-Based on our A/B test, we found that the creative 2 out-performed the control by 10% for a specific advertising channel, but under performed in another channel. Also we found that creative 1, under-performed in all but one channel, where the performance was equal to the control.  Finally creative 3 under-performed consistently. Now if we were to allocate a specific advertising budget to each channel say based on the click-thru-rate of the customers in that channel, then it would be easy to allocate the budget to the creatives based on their performance. Note: We are purposefully ignoring the multi-channel attribution.
+Based on our A/B test, we found that the creative 2 out-performed the control by 10% for a specific advertising channel, but under performed in another channel. Also we found that creative 1, under-performed in all but one channel, where the performance was equal to the control.  Finally creative 3 under-performed consistently. Now if we were to allocate a specific advertising budget to each channel say based on the click-thru-rate of the customers in that channel and the number of impressions to be bought to meet the marketing target, then it would be easy to allocate the budget to the creatives based on their performance. Note: We are purposefully ignoring the multi-channel attribution.
 
     
 
