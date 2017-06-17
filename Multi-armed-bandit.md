@@ -1,4 +1,0 @@
-# Multi-armed bandits
-
-## Introduction
-
