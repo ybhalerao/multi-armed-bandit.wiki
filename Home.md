@@ -22,7 +22,7 @@ Surprisingly, when I first started my research on Multi-armed bandit algorithms 
 6. Clustering
 7. Fractional factorial experimental setup
 
-So instead of presenting the complicated version of the solution, I am providing a simplified approach with the primary goal of explaining multi-armed bandit algorithms. Let us assume that the creative designer has come up with say 3 new creatives to be tested on various advertising channels (say 5), and we already know the best performing creative for each of the advertising channel
+So instead of presenting the complicated version of the solution, I am providing a simplified approach with the primary goal of explaining multi-armed bandit algorithms. Let us assume that the creative designer has come up with say 3 new creatives to be tested on various advertising channels (say 5), and we already know the best performing creative for each of the advertising channel. I will first try to walk-through two hypothetical approached, one using the traditional A/B testing approach leading into a multi-armed bandit approach.  
 
 ### A/B Testing
 In a typical A/B testing setup, we would treat the best performing creative for each advertising channel as a control, and the three new creatives as treatment, so total 4 creatives would be need to be tested on each of the 5 advertising channel, totaling 5*4=20 combinations. The team would then decide on the best way of allocating the traffic, the number of observations (sample size) to each of these combinations, and the stopping criteria. The A/B test would be run till and result computed at the end of the test.  
@@ -31,7 +31,16 @@ Personally I like this approach a lot, very simple, elegant and easy to explain 
 1. Did the new creatives perform better than what we have? If yes, then by how much and was the effort worth it?
 2. What was the cost of testing? And could we do a better job next time?
 
-Based on our A/B test, we found that the creative 2 out-performed the control by 10% for a specific advertising channel, but under performed in another channel. Also we found that creative 1, under-performed in all but one channel, where the performance was equal to the control.  Finally creative 3 under-performed consistently. Now if we were to allocate a specific advertising budget to each channel say based on the click-thru-rate of the customers in that channel and the number of impressions to be bought to meet the marketing target, then it would be easy to allocate the budget to the creatives based on their performance. Note: We are purposefully ignoring the multi-channel attribution.
+Based on our A/B test, we found that the creative 2 out-performed the control by 10% for a specific advertising channel, but under performed in another channel. Also we found that creative 1, under-performed in all but one channel, where the performance was equal to the control.  Finally creative 3 under-performed consistently. 
+
+To solve the allocation budget problem, if we were to set a marketing target, and then use the conversion rate of the control for each advertising channel, we could calculate the number of impressions per advertising channel required to meet the target and then allocate the budget to the advertising channel Note: We are purposefully ignoring the multi-channel attribution.
+
+To calculate the cost of the testing, we can easily compute by summing the difference between the conversion rate of the winning creative and the other creatives. If the number of creatives that under-perform with respect to the control, the more the cost and hence the risk of meeting the targets, this is not a desirable outcome, especially if we could somehow find out the losing creatives early-on and stop them pre-maturely? but what-if the creative performed poorly early-on just-by-chance? The multi-armed bandit algorithms provide an efficient work-around to this.
+
+### Multi-armed bandit testing
+
+
+   
 
     
 
