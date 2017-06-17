@@ -25,7 +25,7 @@ Surprisingly, when I first started my research on Multi-armed bandit algorithms 
 So instead of presenting the complicated version of the solution, I am providing a simplified approach with the primary goal of explaining multi-armed bandit algorithms. Let us assume that the creative designer has come up with say 3 new creatives to be tested on various advertising channels (say 5), and we already know the best performing creative for each of the advertising channel
 
 ### A/B Testing
-In a typical A/B testing setup, we would treat the best performing creative for each advertising channel as a control, and the three new creatives as treatment. 
+In a typical A/B testing setup, we would treat the best performing creative for each advertising channel as a control, and the three new creatives as treatment, so total 4 creatives would be need to be tested on each of the 5 advertising channel, totaling 5*4=20 combinations. The team would then decide on the best way of allocating the traffic, the number of observations (sample size) to each of these combinations, and the stopping criteria. The A/B test would be run till and result computed at the end of the test.  
 
   
 
