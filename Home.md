@@ -12,7 +12,7 @@ We had a model based on [game theory](https://en.wikipedia.org/wiki/Game_theory)
 
 We started to look for a solution and the answers pointed towards programmatic advertising, but between now and programmatic advertising we had the multi-armed bandit algorithms that could come to our rescue.
 
-## Solution
+## Approach
 Surprisingly, when I first started my research on Multi-armed bandit algorithms for online advertising, I quickly found out that the solution would involve the knowledge of following
 1. Hierarchical Logistic Regression
 2. Bayesian statistics
@@ -20,7 +20,12 @@ Surprisingly, when I first started my research on Multi-armed bandit algorithms 
 4. Reinforcement Learning
 5. Multi-criteria Optimization
 6. Clustering
-So instead of presenting the complicated version of the solution, I am providing a simplified approach with the primary objective of explaining multi-armed bandit algorithms. 
+7. Fractional factorial experimental setup
+
+So instead of presenting the complicated version of the solution, I am providing a simplified approach with the primary goal of explaining multi-armed bandit algorithms. Let us assume that the creative designer has come up with say 3 new creatives to be tested on various advertising channels (say 5), and we already know the best performing creative for each of the advertising channel
+
+### A/B Testing
+In a typical A/B testing setup, we would treat the best performing creative for each advertising channel as a control, and the three new creatives as treatment. 
 
   
 
