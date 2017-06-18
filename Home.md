@@ -43,7 +43,7 @@ Table-1: Cost of testing
 
 
 ### Multi-armed bandit testing
-Now let us look at using a [multi-armed bandit](https://en.wikipedia.org/wiki/Multi-armed_bandit) algorithm to this experiment, the mathematics is explained in the later section. For simplicity, think of our experiment as a casino, with 20 slot machines each with a single arm, pulling an arm is analogous to displaying an impression to a visitor, and a reward would be a conversion, each slot machine would have a different pay out on each lucky pull. The gambler has to balance the act of exploiting             
+Now let us look at using a [multi-armed bandit](https://en.wikipedia.org/wiki/Multi-armed_bandit) algorithm to this experiment, the mathematics is explained in the later section. For simplicity, think of our experiment as a casino, with 20 slot machines each with a single arm, we call this machine a single-armed bandit, pulling an arm is analogous to displaying an impression to a visitor, and a reward would be a conversion, each slot machine would have a different pay out on each lucky pull. The gambler has to balance the act of exploring new slot machines hoping for higher reward versus exploiting the slot machine with the highest pay out. What complicates the scenario is that the gambler is unaware of what the pay out is for each slot machine. Historically the gambler problem was explained as a single giant slot machine with multiple arms (in our case it would be 20)                
   
 
    
