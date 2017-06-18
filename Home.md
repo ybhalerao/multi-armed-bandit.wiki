@@ -64,17 +64,28 @@ We can repeat the above procedure for each of the channel individually or altern
 In the next section we will focus on the implementation
 
 ## Implementation
-I am providing an R implementation of the multi-armed bandit algorithm. To start off we will need a function to estimate the number of conversions for every 1000 impressions for each creative for Channel #1 based on the conversion probability. The R code for this is 
-`# Returns the number of conversions
-get_conversions <- function(theta, impressions) {
-  k <- length(theta)
-  y <- rep(0.0, k)
-  for (i in 1:k) {
-    y[i] <- rbinom(1, size=impressions, prob=theta[i])
-  } 
-  return(y)
-}`
+I am providing an R implementation of the multi-armed bandit algorithm. To start off we will need a function to estimate the number of conversions for every 1000 impressions for each creative for Channel #1 based on the conversion probability. This is also equivalent to simulating a single draw from a binomial distribution. The R code for this is 
 
+`
+    # Returns the number of conversions
+
+    get_conversions <- function(theta, impressions) {
+
+        k <- length(theta)
+
+        y <- rep(0.0, k)
+
+        for (i in 1:k) {
+
+            y[i] <- rbinom(1, size=impressions, prob=theta[i])
+
+        } 
+
+        return(y)
+
+    }
+
+`
 
   
 
