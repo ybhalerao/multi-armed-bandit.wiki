@@ -59,6 +59,25 @@ Table-3: RPM policy cost of testing
 
 As you can see, we used 4000 impressions and 4 days for channel #1 on our multi-armed bandit testing, this is the same number of impressions allocated for Channel #1 in our A/B testing example, but at a loss of only 8 conversions per 1000 impressions, contrast that to the loss of 20 conversions per 1000 impressions that is 4% reduction in the cost, and it only took us 4 days to identify the winner.  
 
+We can repeat the above procedure for each of the channel individually or alternatively include all channels into a single large multi-armed bandit experiment to simultaneously optimize across all channels, again I am ignoring the multi-channel attribution and interactions effect. 
+
+In the next section we will focus on the implementation
+
+## Implementation
+I am providing an R implementation of the multi-armed bandit algorithm. To start off we will need a function to estimate the number of conversions for every 1000 impressions for each creative for Channel #1 based on the conversion probability. The R code for this is 
+`# Returns the number of conversions
+get_conversions <- function(theta, impressions) {
+  k <- length(theta)
+  y <- rep(0.0, k)
+  for (i in 1:k) {
+    y[i] <- rbinom(1, size=impressions, prob=theta[i])
+  } 
+  return(y)
+}`
+
+
+  
+
 
 
   
