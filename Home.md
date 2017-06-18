@@ -5,7 +5,7 @@ I was first introduced to the concept of multi-armed bandit algorithms, when we 
 1. Efficiently allocate the budget to the advertising channels combination based on their utility to meet the marketing targets set for the team
 2. Enable simultaneous exploration of newer combinations without overdue risking the first objective 
 
-We had a model based on [game theory](https://en.wikipedia.org/wiki/Game_theory) to help us efficiently and fairly allocate the budget to solve for the first objective, and the exploration part was done my our marketers based on their research. So we were looking for a better solution that would enable us to:
+We had a model based on [game theory](https://en.wikipedia.org/wiki/Game_theory) to help us efficiently and fairly allocate the budget to solve for the first objective, and the exploration part was done by our marketers based on their research. So we were looking for a better solution that would enable us to:
 1. Use a data-driven approach to balance the two objectives
 2. Keep the cost of explorations to the minimum, so the ability to quickly test our hypothesis and eliminate the non-preforming tests early-on
 3. Enable us to use human-judgement in the process
