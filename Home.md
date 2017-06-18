@@ -45,7 +45,14 @@ Table-1: Cost of testing
 ### Multi-armed bandit testing
 Now let us look at using a [multi-armed bandit](https://en.wikipedia.org/wiki/Multi-armed_bandit) algorithm to this experiment, the mathematics is explained in the later section. For simplicity, think of our experiment as a casino, with 20 slot machines each with a single arm, we call this machine a single-armed bandit, pulling an arm is analogous to displaying an impression to a visitor, and a reward would be a conversion, each slot machine would have a different pay out on each lucky pull. The gambler has to balance the act of exploring new slot machines hoping for higher reward versus exploiting the slot machine with the highest pay out. What complicates the scenario is that the gambler is unaware of what the pay out is for each slot machine. Historically the gambler problem was explained as a single giant slot machine with multiple arms and hence the name multi-armed bandit.
 
-To begin with our multi-armed bandit algorithm testing, we would allocate all the impressions on the first day to the control creative for each of the advertising channel, and measure the number of impressions (m) and the conversions (y) for the control arm. So now for the next day we need to define a policy to allocate impressions to each of the 4 creative for each advertising channel. We will use the 'randomized probability matching' algorithm here, for Channel #1 say we obtain a conversion rate of 20 conversions per 1000 imp for control creative, giving us 
+To begin with our multi-armed bandit algorithm testing, we would allocate all the impressions on the first day to the control creative for each of the advertising channel, and measure the number of impressions (m) and the conversions (y) for the control arm. So now for the next day we need to define a policy to allocate impressions to each of the 4 creative for each advertising channel. We will use the 'randomized probability matching' algorithm here, for Channel #1 say we obtain a conversion rate of 20 conversions per 1000 imp for control creative, giving us a conversion probability of 0.02 for each impression, so per the rpm policy the algorithm for every 1000 impressions would allocate 20 impressions to control creative and the remaining 980 impressions would be randomly distributed to the remaining 3 creatives. And let us say we observed [20, 10, 10, 20] conversions per 1000 impressions for control, creative #1, creative #2, and creative #3 respectively giving us the probabilities [0.02, 0.01, 0.01, 0.02]. The rpm policy would suggest the following allocation [0.546, 0.004, 0.007, 0.443] for control, creative #1, creative #2, and creative #3 respectively. If on the third day had we observed the same conversion probabilities, the allocation would not change. The cost of the 3 days of testing for channel #1 is summarized in the table below
+
+![Table 2](https://github.com/ybhalerao/multi-armed-bandit/blob/master/images/table-2.JPG)
+
+Table-2: Cost of testing 
+
+
+
   
 
    
