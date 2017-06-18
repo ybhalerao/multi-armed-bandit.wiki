@@ -120,6 +120,9 @@ Now that we have both the above functions, we need one final function to compute
 `
 The R code is available in this file [mab-simulation.r](https://github.com/ybhalerao/multi-armed-bandit/blob/master/R/mab-simulation.r)                  
   
+## Mathematics
+The below image is the math for the multi-armed bandit
+
 
 
 
