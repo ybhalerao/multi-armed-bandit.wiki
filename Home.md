@@ -66,8 +66,8 @@ In the next section we will focus on the implementation
 ## Implementation
 I am providing an R implementation of the multi-armed bandit algorithm. To start off we will need a function to estimate the number of conversions for every 1000 impressions for each creative for Channel #1 based on the conversion probability. This is also equivalent to simulating a single draw from a [binomial distribution](https://en.wikipedia.org/wiki/Binomial_distribution). The R code for this is 
 
-`
-     get_conversions <- function(theta, impressions) {
+
+`     get_conversions <- function(theta, impressions) {
 
         k <- ncol(theta)
 
@@ -77,12 +77,13 @@ I am providing an R implementation of the multi-armed bandit algorithm. To start
 
             y[i] <- rbinom(1, size=impressions, prob=theta[i])
 
-        } 
+        }
 
         return(y)
 
     }
 `
+
 However in our case we don't know the probabilities, but we can learn the probabilities from the testing data that we collect, hence to  do this, we can use [Bayesian Statistics](https://en.wikipedia.org/wiki/Bayesian_statistics). If we think of each impression as a [bernoulli trial](https://en.wikipedia.org/wiki/Bernoulli_trial) with the user converting or non-converting, then the probability of obtaining 'y' conversions in 'n' impressions is simply 'y/n' in a frequentist approach, in a bayesian approach, we would think of this probability as a random variable which could take any value between [0, 1] with equal probability, we refer to this as our prior belief or simply the prior for the probability. Because the prior can take any value between [0, 1] with equal probability we call it as an uniform prior. 
 
 Next we also know that on the first day of the multi-armed bandit testing we observed 20 conversions for 1000 impressions for the control creative on channel #1, thus y=20, and n=1000 is our data, which is a binomial distribution. 
