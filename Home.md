@@ -67,7 +67,7 @@ In the next section we will focus on the implementation
 I am providing an R implementation of the multi-armed bandit algorithm. To start off we will need a function to estimate the number of conversions for every 1000 impressions for each creative for Channel #1 based on the conversion probability. This is also equivalent to simulating a single draw from a [binomial distribution](https://en.wikipedia.org/wiki/Binomial_distribution). The R code for this is 
 
 `
-    get_conversions <- function(theta, impressions) {
+     get_conversions <- function(theta, impressions) {
 
         k <- ncol(theta)
 
@@ -90,7 +90,7 @@ Next we also know that on the first day of the multi-armed bandit testing we obs
 Finally as per the famous [bayes theorem](https://en.wikipedia.org/wiki/Bayes%27_theorem), and applying some math to the problem (as discussed in the later section), we can determine the conversion probability for each creative for channel #1 using the [beta distribution](https://en.wikipedia.org/wiki/Beta_distribution) as beta(y+1, n-y+1) using the above data. The new function to get the probabilities is 
 `
 
-    get_probability <- function(conversion, impressions) {
+     get_probability <- function(conversion, impressions) {
 
        k <- length(conversion)
 
@@ -108,6 +108,7 @@ Finally as per the famous [bayes theorem](https://en.wikipedia.org/wiki/Bayes%27
 `
 
 Now that we have both the above functions, we need one final function to compute the allocations for the next day. The easiest way is to use simulation. First we draw the conversion probability for each creative in channel 1, we then determine the advertising creative with the max probability and allocate the visitor to this channel, we repeat this process 1000 times, then we determine the count the number of times each advertising creative was allocated, finally from the count we determine the percentage of impressions to be allocated to each advertising channel. The R code for this function is
+
 `
      get_allocations <- function(theta) {
         k <- ncol(theta)
@@ -116,8 +117,10 @@ Now that we have both the above functions, we need one final function to compute
      }
 
 `
-The R code is available in this file                  
+The R code is available in this file [mab-simulation.r](https://github.com/ybhalerao/multi-armed-bandit/blob/master/R/mab-simulation.r)                  
   
+
+
 
 
 
