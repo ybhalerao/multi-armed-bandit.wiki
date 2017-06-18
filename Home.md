@@ -35,7 +35,7 @@ To solve the allocation budget problem, if we were to set a marketing target, an
 
 To calculate the cost of the testing, we can easily compute by summing the difference between the conversion rate of the winning creative and the other creatives. If the number of creatives that under-perform with respect to the control, the more the cost and hence the risk of meeting the targets, this is not a desirable outcome, especially if we could somehow find out the losing creatives early-on and stop them prematurely? but what-if the creative performed poorly early-on just-by-chance? 
 
-To put things in perspective, assume that we bought 1000 impressions per channel and we randomly assigned an equal number of impressions across the 3 creatives and the control, and the observed conversions is measured as shown in the table below. In the first row for Channel #1, the control was the winner with the 20 conversions  
+To put things in perspective, assume that we bought 1000 impressions per channel and we randomly assigned an equal number of impressions across the 3 creatives and the control, and the observed conversions is measured as shown in the table below. In the first row for Channel #1, the control was the winner with the 20 conversions, had we allocated all 1000 impressions to the control, we would have got 80 conversions, but due to testing we got only 60 conversions, so the loss of 20 conversions would be the cost of testing, in totality we lost 219 conversions to testing or nearly 38% of conversions, this is a huge cost to pay?     
 
 ![Table 1](https://github.com/ybhalerao/multi-armed-bandit/blob/master/images/table-1.JPG)
 
