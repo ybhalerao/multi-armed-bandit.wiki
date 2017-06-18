@@ -123,8 +123,10 @@ The R code is available in this file [mab-simulation.r](https://github.com/ybhal
 ## Mathematics
 The below image is the math for the multi-armed bandit, where we derive the equation to get the conversion probability given the data (conversions and impressions) from each day.
 
-![Math 1](https://github.com/ybhalerao/multi-armed-bandit/blob/master/images/mab-math.JPG)
+## Model to get conversion probability
+![Math 1](https://github.com/ybhalerao/multi-armed-bandit/blob/master/images/mab-math.jpg)
 
+## Model to get the allocation weight
 
 
 
