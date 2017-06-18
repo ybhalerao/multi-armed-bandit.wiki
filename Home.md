@@ -128,7 +128,8 @@ The below image is the math for the multi-armed bandit, where we derive the equa
 
 ## Model to get the allocation weight
 
-
+# References
+Steven L. Scott: A modern Bayesian look at the multi-armed bandit
 
  
 
