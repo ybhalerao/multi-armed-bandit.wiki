@@ -67,11 +67,9 @@ In the next section we will focus on the implementation
 I am providing an R implementation of the multi-armed bandit algorithm. To start off we will need a function to estimate the number of conversions for every 1000 impressions for each creative for Channel #1 based on the conversion probability. This is also equivalent to simulating a single draw from a [binomial distribution](https://en.wikipedia.org/wiki/Binomial_distribution). The R code for this is 
 
 `
-    # Returns the number of conversions
-
     get_conversions <- function(theta, impressions) {
 
-        k <- length(theta)
+        k <- ncol(theta)
 
         y <- rep(0.0, k)
 
@@ -84,13 +82,41 @@ I am providing an R implementation of the multi-armed bandit algorithm. To start
         return(y)
 
     }
-
 `
-However in our case we don't know the probabilities, and we would need to determine the probability from the testing data that we collect, hence to  do this, we can use [Bayesian Statistics](https://en.wikipedia.org/wiki/Bayesian_statistics). If we think of each impression as a [bernoulli trial](https://en.wikipedia.org/wiki/Bernoulli_trial) with the user converting or non-converting, then the probability of obtaining y conversions in n impressions is simply y/n in a frequentist approach, in a bayesian approach, we would think of this probability as a random variable which could take any value between [0, 1] with equal probability, we refer to this as our prior belief or simply the prior for the probability. Because the prior can take any value between [0, 1] with equal probability we call it as an uniform prior. 
+However in our case we don't know the probabilities, but we can learn the probabilities from the testing data that we collect, hence to  do this, we can use [Bayesian Statistics](https://en.wikipedia.org/wiki/Bayesian_statistics). If we think of each impression as a [bernoulli trial](https://en.wikipedia.org/wiki/Bernoulli_trial) with the user converting or non-converting, then the probability of obtaining 'y' conversions in 'n' impressions is simply 'y/n' in a frequentist approach, in a bayesian approach, we would think of this probability as a random variable which could take any value between [0, 1] with equal probability, we refer to this as our prior belief or simply the prior for the probability. Because the prior can take any value between [0, 1] with equal probability we call it as an uniform prior. 
 
 Next we also know that on the first day of the multi-armed bandit testing we observed 20 conversions for 1000 impressions for the control creative on channel #1, thus y=20, and n=1000 is our data, which is a binomial distribution. 
 
-Finally as per the famous [bayes theorem](https://en.wikipedia.org/wiki/Bayes%27_theorem), and applying some math to the problem (as discussed in the later section), we can determine the conversion probability for each creative for channel #1 using the [beta distribution](https://en.wikipedia.org/wiki/Beta_distribution) as beta(y+1, n-y+1) using the above data.            
+Finally as per the famous [bayes theorem](https://en.wikipedia.org/wiki/Bayes%27_theorem), and applying some math to the problem (as discussed in the later section), we can determine the conversion probability for each creative for channel #1 using the [beta distribution](https://en.wikipedia.org/wiki/Beta_distribution) as beta(y+1, n-y+1) using the above data. The new function to get the probabilities is 
+`
+
+    get_probability <- function(conversion, impressions) {
+
+       k <- length(conversion)
+
+       theta <- matrix(nrow=1000, ncol=k)
+
+       for (i in 1:k) {
+
+            theta[,i] <- rbeta(1000, shape1=conversion[i]+1, shape2=impressions[i]-conversion[i]+1)
+
+       } 
+
+       return(theta)
+
+    }
+`
+
+Now that we have both the above functions, we need one final function to compute the allocations for the next day. The easiest way is to use simulation. First we draw the conversion probability for each creative in channel 1, we then determine the advertising creative with the max probability and allocate the visitor to this channel, we repeat this process 1000 times, then we determine the count the number of times each advertising creative was allocated, finally from the count we determine the percentage of impressions to be allocated to each advertising channel. The R code for this function is
+`
+     get_allocations <- function(theta) {
+        k <- ncol(theta)
+        allocations <- table(factor(max.col(theta), level=1:k))
+        return(allocations/sum(allocations))
+     }
+
+`
+The R code is available in this file                  
   
 
 
